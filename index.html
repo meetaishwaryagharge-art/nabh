@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixave — Creative Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #0A0A0A;
+  --off-black: #111111;
+  --dark: #181818;
+  --mid: #242424;
+  --border: rgba(255,255,255,0.08);
+  --white: #F5F3EF;
+  --muted: rgba(245,243,239,0.45);
+  --accent: #C8F135;
+  --accent-dim: rgba(200,241,53,0.12);
+  --red: #FF4C4C;
+  --blue: #4C8EFF;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom Cursor */
+.cursor {
+  position: fixed; width: 10px; height: 10px;
+  background: var(--accent); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: difference;
+}
+
+.cursor-ring {
+  position: fixed; width: 36px; height: 36px;
+  border: 1px solid rgba(200,241,53,0.5);
+  border-radius: 50%; pointer-events: none;
+  z-index: 9998; transform: translate(-50%, -50%);
+  transition: all 0.12s ease;
+}
+
+body:hover .cursor { opacity: 1; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.6rem 3rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(20px);
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.2rem; font-weight: 800;
+  letter-spacing: -0.02em; color: var(--white);
+  text-decoration: none;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.logo-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.nav-links {
+  display: flex; align-items: center; gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.8rem; font-weight: 400;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  transition: color 0.2s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: ''; position: absolute;
+  bottom: -3px; left: 0; width: 0; height: 1px;
+  background: var(--accent); transition: width 0.3s;
+}
+
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-right {
+  display: flex; align-items: center; gap: 1.2rem;
+}
+
+.nav-cta {
+  font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--black); background: var(--accent);
+  padding: 0.55rem 1.4rem; border-radius: 2rem;
+  text-decoration: none; transition: opacity 0.2s, transform 0.2s;
+}
+
+.nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 3rem 4rem;
+  padding-top: 100px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-bg-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+.eyebrow-tag {
+  font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent);
+  font-weight: 500;
+}
+
+.eyebrow-line {
+  flex: 1; max-width: 60px; height: 1px;
+  background: var(--accent); opacity: 0.4;
+}
+
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(4rem, 10vw, 9.5rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: var(--white);
+  margin-bottom: 3rem;
+}
+
+.hero-title .line { display: block; overflow: hidden; }
+
+.hero-title .outline {
+  -webkit-text-stroke: 1px var(--white);
+  color: transparent;
+}
+
+.hero-title .accent { color: var(--accent); }
+
+.hero-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.hero-desc {
+  max-width: 360px;
+  font-size: 0.95rem; color: var(--muted);
+  line-height: 1.7; font-weight: 300;
+}
+
+.hero-actions {
+  display: flex; align-items: center; gap: 1.2rem;
+}
+
+.btn-primary {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--black); background: var(--accent);
+  padding: 0.9rem 2rem; border-radius: 0.4rem;
+  text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 0 0 rgba(200,241,53,0);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(200,241,53,0.25);
+}
+
+.btn-outline {
+  font-size: 0.85rem; font-weight: 400;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--white); border: 1px solid var(--border);
+  padding: 0.9rem 2rem; border-radius: 0.4rem;
+  text-decoration: none; transition: border-color 0.2s, background 0.2s;
+}
+
+.btn-outline:hover {
+  border-color: rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.04);
+}
+
+.hero-scroll {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 0.72rem; color: var(--muted);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+.scroll-line {
+  width: 1px; height: 40px; background: var(--muted);
+  animation: scroll-anim 1.5s ease-in-out infinite;
+}
+
+@keyframes scroll-anim {
+  0%, 100% { height: 40px; opacity: 0.45; }
+  50% { height: 20px; opacity: 0.9; }
+}
+
+/* MARQUEE */
+.marquee-wrap {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 1.2rem 0;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+.marquee-track {
+  display: flex; gap: 3rem;
+  animation: marquee 22s linear infinite;
+  width: max-content;
+}
+
+.marquee-item {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); white-space: nowrap;
+  display: flex; align-items: center; gap: 1rem;
+}
+
+.marquee-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ABOUT */
+.about {
+  padding: 8rem 3rem;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.about-label {
+  font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.about-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  font-weight: 800; line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--white); margin-bottom: 2rem;
+}
+
+.about-body {
+  font-size: 0.95rem; color: var(--muted);
+  line-height: 1.8; font-weight: 300;
+  margin-bottom: 2.5rem;
+}
+
+.stat-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.stat-item {}
+
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.5rem; font-weight: 800;
+  color: var(--white); letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.stat-num span { color: var(--accent); }
+
+.stat-label {
+  font-size: 0.78rem; color: var(--muted);
+  margin-top: 0.3rem; letter-spacing: 0.04em;
+}
+
+.about-right {
+  display: grid; grid-template-columns: 1fr 1fr;
+  grid-template-rows: 220px 220px; gap: 12px;
+}
+
+.about-card {
+  border-radius: 12px; overflow: hidden;
+  position: relative;
+}
+
+.about-card.tall { grid-row: span 2; }
+
+.card-inner {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  justify-content: flex-end; padding: 1.4rem;
+}
+
+.ac1 { background: linear-gradient(145deg, #1A1A2E, #16213E); }
+.ac2 { background: linear-gradient(145deg, #1C1A12, #2A250E); }
+.ac3 { background: linear-gradient(145deg, #1A0E1A, #2A1028); }
+
+.card-tag {
+  font-size: 0.65rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+
+.card-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem; font-weight: 700; color: var(--white);
+}
+
+/* Decorative shapes inside cards */
+.card-deco {
+  position: absolute; top: 20px; right: 20px;
+}
+
+/* SERVICES */
+.services {
+  padding: 8rem 3rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.services-header {
+  display: flex; align-items: flex-end;
+  justify-content: space-between; margin-bottom: 4rem;
+}
+
+.services-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 800; letter-spacing: -0.03em;
+  color: var(--white);
+}
+
+.services-count {
+  font-size: 0.78rem; color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+.service-list {}
+
+.service-item {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--border);
+  position: relative;
+  transition: padding-left 0.3s;
+  cursor: none;
+}
+
+.service-item:last-child { border-bottom: 1px solid var(--border); }
+
+.service-item::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(200,241,53,0.02);
+  opacity: 0; transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.service-item:hover::after { opacity: 1; }
+.service-item:hover { padding-left: 1rem; }
+
+.service-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.75rem; font-weight: 700;
+  color: var(--accent); letter-spacing: 0.08em;
+}
+
+.service-info {}
+
+.service-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.5rem; font-weight: 700;
+  color: var(--white); letter-spacing: -0.02em;
+  margin-bottom: 0.4rem;
+  transition: color 0.2s;
+}
+
+.service-item:hover .service-name { color: var(--accent); }
+
+.service-tags {
+  display: flex; gap: 0.6rem; flex-wrap: wrap;
+}
+
+.stag {
+  font-size: 0.68rem; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted);
+  background: var(--mid); padding: 0.2rem 0.6rem;
+  border-radius: 2rem; border: 1px solid var(--border);
+}
+
+.service-arrow {
+  font-size: 1.2rem; color: var(--muted);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.service-item:hover .service-arrow {
+  color: var(--accent); transform: translate(4px, -4px);
+}
+
+/* WORK */
+.work {
+  padding: 8rem 3rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.work-header {
+  display: flex; justify-content: space-between;
+  align-items: flex-end; margin-bottom: 3rem;
+}
+
+.section-label {
+  font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 0.8rem;
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 800; letter-spacing: -0.03em; color: var(--white);
+}
+
+.view-all {
+  font-size: 0.8rem; font-weight: 400;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  transition: color 0.2s; display: flex; align-items: center; gap: 0.4rem;
+}
+
+.view-all:hover { color: var(--accent); }
+
+.work-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  grid-template-rows: 420px 300px;
+  gap: 16px;
+}
+
+.work-item {
+  border-radius: 12px; overflow: hidden;
+  position: relative; background: var(--dark);
+  border: 1px solid var(--border);
+  transition: border-color 0.3s;
+}
+
+.work-item:hover { border-color: rgba(200,241,53,0.2); }
+.work-item.span-col { grid-column: span 2; }
+.work-item.tall { grid-row: span 2; }
+
+.work-thumb {
+  width: 100%; height: 100%;
+  position: relative; overflow: hidden;
+}
+
+.work-bg {
+  width: 100%; height: 100%;
+  transition: transform 0.5s ease;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.work-item:hover .work-bg { transform: scale(1.04); }
+
+/* Each project's unique visual identity */
+.wb1 {
+  background: #0F0F1A;
+  background-image: 
+    radial-gradient(ellipse 60% 40% at 30% 50%, rgba(76,142,255,0.15), transparent),
+    radial-gradient(ellipse 40% 60% at 70% 40%, rgba(200,241,53,0.08), transparent);
+}
+
+.wb2 {
+  background: #140A0A;
+  background-image: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(255,76,76,0.12), transparent);
+}
+
+.wb3 {
+  background: #080F0A;
+  background-image: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(76,200,120,0.1), transparent);
+}
+
+.wb4 {
+  background: #0F0A14;
+  background-image: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(160,100,255,0.12), transparent);
+}
+
+/* SVG geometric shapes inside work cards */
+.work-geo {
+  width: 60%; opacity: 0.6;
+}
+
+.work-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 1.5rem;
+  background: linear-gradient(transparent, rgba(10,10,10,0.9));
+  display: flex; align-items: flex-end; justify-content: space-between;
+}
+
+.work-info {}
+
+.work-cat {
+  font-size: 0.65rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 0.2rem;
+}
+
+.work-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem; font-weight: 700; color: var(--white);
+}
+
+.work-year {
+  font-size: 0.75rem; color: var(--muted);
+}
+
+/* PROCESS */
+.process {
+  padding: 8rem 3rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--off-black);
+}
+
+.process-inner {
+  display: grid; grid-template-columns: 1fr 2fr; gap: 6rem;
+}
+
+.process-left {}
+
+.process-steps {
+  display: flex; flex-direction: column; gap: 0;
+}
+
+.step {
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--border);
+  display: grid; grid-template-columns: 50px 1fr; gap: 1.5rem;
+  align-items: start;
+  transition: padding-left 0.3s;
+}
+
+.step:last-child { border-bottom: 1px solid var(--border); }
+.step:hover { padding-left: 0.5rem; }
+
+.step-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.72rem; font-weight: 700;
+  color: var(--accent); letter-spacing: 0.1em;
+  padding-top: 0.2rem;
+}
+
+.step-content {}
+
+.step-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem; font-weight: 700;
+  color: var(--white); margin-bottom: 0.5rem;
+}
+
+.step-desc {
+  font-size: 0.875rem; color: var(--muted);
+  line-height: 1.65; font-weight: 300;
+}
+
+/* CLIENTS */
+.clients {
+  padding: 6rem 3rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.clients-header {
+  text-align: center; margin-bottom: 4rem;
+}
+
+.client-grid {
+  display: grid; grid-template-columns: repeat(6, 1fr);
+  border: 1px solid var(--border); border-radius: 12px;
+  overflow: hidden;
+}
+
+.client-item {
+  display: flex; align-items: center; justify-content: center;
+  padding: 2.5rem 1rem;
+  border-right: 1px solid var(--border);
+  transition: background 0.2s;
+}
+
+.client-item:last-child { border-right: none; }
+.client-item:hover { background: var(--dark); }
+
+.client-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.9rem; font-weight: 700;
+  color: var(--muted); letter-spacing: -0.01em;
+  text-align: center; transition: color 0.2s;
+}
+
+.client-item:hover .client-name { color: var(--white); }
+
+/* TESTIMONIAL */
+.testimonial {
+  padding: 8rem 3rem;
+  border-bottom: 1px solid var(--border);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+  align-items: center;
+}
+
+.testimonial-quote {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  font-weight: 600; line-height: 1.4;
+  letter-spacing: -0.02em; color: var(--white);
+  margin-bottom: 2rem;
+}
+
+.testimonial-quote .ql { color: var(--accent); font-size: 3rem; line-height: 0; vertical-align: -0.5rem; }
+
+.t-author {
+  display: flex; align-items: center; gap: 1rem;
+}
+
+.t-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--accent-dim); border: 1px solid rgba(200,241,53,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.9rem; font-weight: 700; color: var(--accent);
+}
+
+.t-name {
+  font-weight: 500; font-size: 0.9rem; color: var(--white);
+}
+
+.t-role { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+
+.testimonial-right {}
+
+.review-cards {
+  display: flex; flex-direction: column; gap: 1rem;
+}
+
+.review-card {
+  background: var(--dark);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem;
+  transition: border-color 0.2s;
+}
+
+.review-card:hover { border-color: rgba(200,241,53,0.15); }
+
+.stars { color: var(--accent); font-size: 0.85rem; margin-bottom: 0.8rem; }
+
+.review-text {
+  font-size: 0.875rem; color: var(--muted);
+  line-height: 1.65; font-weight: 300; margin-bottom: 1rem;
+}
+
+.review-author {
+  font-size: 0.78rem; font-weight: 500; color: var(--white);
+}
+
+/* CTA */
+.cta {
+  padding: 8rem 3rem;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+
+.cta-glow {
+  position: absolute;
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse, rgba(200,241,53,0.07), transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.cta-eyebrow {
+  font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.cta-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(3rem, 7vw, 7rem);
+  font-weight: 800; letter-spacing: -0.04em;
+  line-height: 0.95; color: var(--white);
+  margin-bottom: 2.5rem;
+}
+
+.cta-title .outline {
+  -webkit-text-stroke: 1.5px rgba(245,243,239,0.3);
+  color: transparent;
+}
+
+.cta-actions {
+  display: flex; align-items: center;
+  justify-content: center; gap: 1rem;
+}
+
+.cta-email {
+  display: flex; align-items: center; gap: 0.6rem;
+  margin-top: 2.5rem;
+  font-size: 0.85rem; color: var(--muted);
+  justify-content: center;
+}
+
+.cta-email a {
+  color: var(--white); text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.cta-email a:hover { color: var(--accent); border-color: var(--accent); }
+
+/* FOOTER */
+footer {
+  background: var(--off-black);
+  border-top: 1px solid var(--border);
+  padding: 3rem;
+}
+
+.footer-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1.5rem;
+}
+
+.footer-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem; font-weight: 800;
+  color: var(--white); text-decoration: none;
+  display: flex; align-items: center; gap: 6px;
+}
+
+.footer-links {
+  display: flex; gap: 2rem; list-style: none;
+}
+
+.footer-links a {
+  font-size: 0.78rem; color: var(--muted);
+  text-decoration: none; letter-spacing: 0.06em;
+  text-transform: uppercase; transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--accent); }
+
+.footer-copy {
+  font-size: 0.72rem; color: rgba(245,243,239,0.25);
+  letter-spacing: 0.04em;
+}
+
+/* ANIMATIONS */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow { animation: fade-up 0.7s 0.1s both; }
+.hero-title .line:nth-child(1) { animation: fade-up 0.7s 0.2s both; }
+.hero-title .line:nth-child(2) { animation: fade-up 0.7s 0.3s both; }
+.hero-title .line:nth-child(3) { animation: fade-up 0.7s 0.4s both; }
+.hero-bottom { animation: fade-up 0.7s 0.55s both; }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="logo-dot"></span>Pixave
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#clients">Clients</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#contact" class="nav-cta">Start Project</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+
+  <div class="hero-eyebrow">
+    <span class="eyebrow-tag">Creative Agency — Est. 2018</span>
+    <span class="eyebrow-line"></span>
+  </div>
+
+  <h1 class="hero-title">
+    <span class="line">We build</span>
+    <span class="line outline">brands &</span>
+    <span class="line accent">experiences.</span>
+  </h1>
+
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      Pixave is a strategic creative agency crafting identities, digital products, and campaigns for brands that refuse to be invisible.
+    </p>
+    <div class="hero-actions">
+      <a href="#work" class="btn-primary">Our Work ↗</a>
+      <a href="#services" class="btn-outline">What We Do</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-dot"></span>Brand Identity</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>UI/UX Design</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Motion Graphics</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Web Development</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Strategy</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Campaign Design</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Packaging</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Photography Direction</div>
+    <!-- duplicate for seamless loop -->
+    <div class="marquee-item"><span class="marquee-dot"></span>Brand Identity</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>UI/UX Design</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Motion Graphics</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Web Development</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Strategy</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Campaign Design</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Packaging</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Photography Direction</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left">
+    <div class="about-label">About Us</div>
+    <h2 class="about-title">A studio obsessed with bold, purposeful design.</h2>
+    <p class="about-body">
+      We partner with ambitious companies — from early-stage startups to global enterprises — to create work that moves people, builds trust, and drives results. Design is our craft. Strategy is our backbone.
+    </p>
+    <div class="stat-grid">
+      <div class="stat-item">
+        <div class="stat-num">240<span>+</span></div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">97<span>%</span></div>
+        <div class="stat-label">Client Retention Rate</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">18<span>+</span></div>
+        <div class="stat-label">Industry Awards</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">6<span>yr</span></div>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-right">
+    <!-- Tall card -->
+    <div class="about-card tall ac1">
+      <div class="card-inner">
+        <div class="card-deco">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+            <circle cx="30" cy="30" r="28" stroke="rgba(76,142,255,0.4)" stroke-width="1"/>
+            <circle cx="30" cy="30" r="18" stroke="rgba(76,142,255,0.3)" stroke-width="1"/>
+            <circle cx="30" cy="30" r="6" fill="rgba(76,142,255,0.5)"/>
+          </svg>
+        </div>
+        <div class="card-tag">Branding</div>
+        <div class="card-name">Identity Systems</div>
+      </div>
+    </div>
+    <!-- Small card top-right -->
+    <div class="about-card ac2">
+      <div class="card-inner">
+        <div class="card-deco">
+          <svg width="50" height="50" viewBox="0 0 50 50" fill="none">
+            <rect x="5" y="5" width="40" height="40" rx="4" stroke="rgba(200,241,53,0.4)" stroke-width="1"/>
+            <rect x="14" y="14" width="22" height="22" rx="2" stroke="rgba(200,241,53,0.3)" stroke-width="1"/>
+            <rect x="20" y="20" width="10" height="10" rx="1" fill="rgba(200,241,53,0.4)"/>
+          </svg>
+        </div>
+        <div class="card-tag">Digital</div>
+        <div class="card-name">UI Design</div>
+      </div>
+    </div>
+    <!-- Small card bottom-right -->
+    <div class="about-card ac3">
+      <div class="card-inner">
+        <div class="card-deco">
+          <svg width="50" height="50" viewBox="0 0 50 50" fill="none">
+            <polygon points="25,4 46,40 4,40" stroke="rgba(160,100,255,0.4)" stroke-width="1" fill="none"/>
+            <polygon points="25,14 38,36 12,36" stroke="rgba(160,100,255,0.3)" stroke-width="1" fill="none"/>
+          </svg>
+        </div>
+        <div class="card-tag">Motion</div>
+        <div class="card-name">Animation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label">Our Services</div>
+      <h2 class="services-title">What we do best.</h2>
+    </div>
+    <span class="services-count">06 disciplines</span>
+  </div>
+
+  <div class="service-list">
+    <div class="service-item">
+      <div class="service-num">01</div>
+      <div class="service-info">
+        <div class="service-name">Brand Identity</div>
+        <div class="service-tags">
+          <span class="stag">Logo</span>
+          <span class="stag">Visual System</span>
+          <span class="stag">Guidelines</span>
+          <span class="stag">Tone of Voice</span>
+        </div>
+      </div>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">02</div>
+      <div class="service-info">
+        <div class="service-name">UI / UX Design</div>
+        <div class="service-tags">
+          <span class="stag">Wireframes</span>
+          <span class="stag">Prototyping</span>
+          <span class="stag">Design Systems</span>
+        </div>
+      </div>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">03</div>
+      <div class="service-info">
+        <div class="service-name">Web Development</div>
+        <div class="service-tags">
+          <span class="stag">Frontend</span>
+          <span class="stag">Webflow</span>
+          <span class="stag">Performance</span>
+        </div>
+      </div>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">04</div>
+      <div class="service-info">
+        <div class="service-name">Motion & Animation</div>
+        <div class="service-tags">
+          <span class="stag">After Effects</span>
+          <span class="stag">3D Motion</span>
+          <span class="stag">Brand Film</span>
+        </div>
+      </div>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">05</div>
+      <div class="service-info">
+        <div class="service-name">Campaign Strategy</div>
+        <div class="service-tags">
+          <span class="stag">Positioning</span>
+          <span class="stag">Messaging</span>
+          <span class="stag">Creative Direction</span>
+        </div>
+      </div>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">06</div>
+      <div class="service-info">
+        <div class="service-name">Packaging Design</div>
+        <div class="service-tags">
+          <span class="stag">Structural</span>
+          <span class="stag">Surface Design</span>
+          <span class="stag">Print-Ready</span>
+        </div>
+      </div>
+      <div class="service-arrow">↗</div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="work-header">
+    <div>
+      <div class="section-label">Selected Work</div>
+      <h2 class="section-title">Recent projects.</h2>
+    </div>
+    <a href="#" class="view-all">View All ↗</a>
+  </div>
+
+  <div class="work-grid">
+    <div class="work-item tall">
+      <div class="work-thumb">
+        <div class="work-bg wb1">
+          <svg class="work-geo" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="80" stroke="rgba(76,142,255,0.25)" stroke-width="1"/>
+            <circle cx="100" cy="100" r="55" stroke="rgba(76,142,255,0.2)" stroke-width="1"/>
+            <circle cx="100" cy="100" r="30" fill="rgba(76,142,255,0.08)" stroke="rgba(76,142,255,0.3)" stroke-width="1"/>
+            <line x1="20" y1="100" x2="180" y2="100" stroke="rgba(76,142,255,0.15)" stroke-width="0.5"/>
+            <line x1="100" y1="20" x2="100" y2="180" stroke="rgba(76,142,255,0.15)" stroke-width="0.5"/>
+            <circle cx="100" cy="100" r="6" fill="rgba(200,241,53,0.7)"/>
+          </svg>
+        </div>
+        <div class="work-overlay">
+          <div class="work-info">
+            <div class="work-cat">Brand Identity</div>
+            <div class="work-name">Orbital Finance</div>
+          </div>
+          <div class="work-year">2024</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-item">
+      <div class="work-thumb">
+        <div class="work-bg wb2">
+          <svg class="work-geo" viewBox="0 0 200 200" fill="none">
+            <rect x="40" y="40" width="120" height="120" stroke="rgba(255,76,76,0.25)" stroke-width="1" transform="rotate(15 100 100)"/>
+            <rect x="55" y="55" width="90" height="90" stroke="rgba(255,76,76,0.2)" stroke-width="1" transform="rotate(15 100 100)"/>
+            <rect x="80" y="80" width="40" height="40" fill="rgba(255,76,76,0.1)" stroke="rgba(255,76,76,0.4)" stroke-width="1" transform="rotate(15 100 100)"/>
+          </svg>
+        </div>
+        <div class="work-overlay">
+          <div class="work-info">
+            <div class="work-cat">UI/UX Design</div>
+            <div class="work-name">Ember Analytics</div>
+          </div>
+          <div class="work-year">2024</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-item">
+      <div class="work-thumb">
+        <div class="work-bg wb3">
+          <svg class="work-geo" viewBox="0 0 200 200" fill="none">
+            <polygon points="100,25 175,162 25,162" stroke="rgba(76,200,120,0.25)" stroke-width="1" fill="none"/>
+            <polygon points="100,55 148,145 52,145" stroke="rgba(76,200,120,0.2)" stroke-width="1" fill="none"/>
+            <polygon points="100,85 122,128 78,128" fill="rgba(76,200,120,0.1)" stroke="rgba(76,200,120,0.4)" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="work-overlay">
+          <div class="work-info">
+            <div class="work-cat">Campaign</div>
+            <div class="work-name">Verdant Foods</div>
+          </div>
+          <div class="work-year">2023</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-inner">
+    <div class="process-left">
+      <div class="section-label">How We Work</div>
+      <h2 class="section-title" style="margin-bottom:1.2rem">Our process.</h2>
+      <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;font-weight:300;">
+        A clear, collaborative process that keeps you informed and in control from the first call to the final file.
+      </p>
+    </div>
+
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <div class="step-name">Discover</div>
+          <p class="step-desc">We start by understanding your brand, audience, market, and ambitions through workshops and immersive research sessions.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <div class="step-name">Define</div>
+          <p class="step-desc">We synthesize insights into a clear creative brief — the strategic foundation every design decision is built on.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <div class="step-name">Create</div>
+          <p class="step-desc">Our designers explore multiple directions, iterate rapidly, and refine based on your feedback in transparent review sessions.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <div class="step-name">Deliver</div>
+          <p class="step-desc">Final assets, handover documentation, and ongoing support — everything packaged for immediate use and long-term scalability.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="clients" id="clients">
+  <div class="clients-header">
+    <div class="section-label">Trusted By</div>
+    <h2 class="section-title">Brands we've worked with.</h2>
+  </div>
+  <div class="client-grid">
+    <div class="client-item"><div class="client-name">Lumina<br>Health</div></div>
+    <div class="client-item"><div class="client-name">Orbital<br>Finance</div></div>
+    <div class="client-item"><div class="client-name">Ember<br>Analytics</div></div>
+    <div class="client-item"><div class="client-name">Verdant<br>Foods</div></div>
+    <div class="client-item"><div class="client-name">Apex<br>Ventures</div></div>
+    <div class="client-item"><div class="client-name">Skye<br>Labs</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="testimonial-left">
+    <div class="section-label">Client Love</div>
+    <blockquote class="testimonial-quote">
+      <span class="ql">"</span>Pixave didn't just design our brand — they helped us understand who we are and who we could become. The result stopped us in our tracks.
+    </blockquote>
+    <div class="t-author">
+      <div class="t-avatar">RK</div>
+      <div>
+        <div class="t-name">Riya Kapoor</div>
+        <div class="t-role">CEO, Lumina Health</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="testimonial-right">
+    <div class="review-cards">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Exceptional work from start to finish. The team delivered a visual identity that perfectly captures our fintech vision with striking clarity.</p>
+        <div class="review-author">Marcus Osei — Orbital Finance</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">The process was transparent, collaborative, and genuinely exciting. We couldn't be happier with our new digital product design.</p>
+        <div class="review-author">Aiko Tanaka — Ember Analytics</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="cta-glow"></div>
+  <div class="cta-eyebrow">Ready to create something great?</div>
+  <h2 class="cta-title">
+    Let's<br><span class="outline">work</span><br>together.
+  </h2>
+  <div class="cta-actions">
+    <a href="mailto:hello@pixave.studio" class="btn-primary">Get in Touch ↗</a>
+    <a href="#work" class="btn-outline">See More Work</a>
+  </div>
+  <div class="cta-email">
+    Or reach us directly at <a href="mailto:hello@pixave.studio">hello@pixave.studio</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="footer-logo">
+      <span class="logo-dot"></span>Pixave
+    </a>
+    <ul class="footer-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#clients">Clients</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 Pixave Studio. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  // Hover effects
+  document.querySelectorAll('a, button, .service-item, .work-item, .client-item').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '16px';
+      cursor.style.height = '16px';
+      ring.style.width = '52px';
+      ring.style.height = '52px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '10px';
+      cursor.style.height = '10px';
+      ring.style.width = '36px';
+      ring.style.height = '36px';
+    });
+  });
+
+  // Smooth scroll for nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
